@@ -1,0 +1,7 @@
+// Sinal dentro do expoente
+garakh {}
+mahignin {}
+igiggin {
+    azrumab n = 2.5e-2
+}
+// Esperado e observado na linha 5: 5:4 FLOAT azrumab | 5:12 ID n | 5:14 ASSIGN = | 5:16 FLOAT_LITERAL 2.5e-2

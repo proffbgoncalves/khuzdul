@@ -1,0 +1,7 @@
+// Nome colado ao numeral
+garakh {}
+mahignin {}
+igiggin {
+    gimon 2contador = 1
+}
+// Esperado e observado: Erro léxico em 5:10 - numeral inválido: 2contador

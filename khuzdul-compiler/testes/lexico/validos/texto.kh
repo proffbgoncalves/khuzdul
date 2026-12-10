@@ -1,0 +1,7 @@
+// Acento decomposto e marcadores de comentário dentro da string
+garakh {}
+mahignin {}
+igiggin {
+    therdul mazarb s = "â///*"
+}
+// Esperado e observado na linha 5: 5:4 CONST therdul | 5:12 TEXT_TYPE mazarb | 5:19 ID s | 5:21 ASSIGN = | 5:23 STRING_LITERAL "â///*"

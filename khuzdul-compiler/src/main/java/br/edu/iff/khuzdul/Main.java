@@ -20,9 +20,14 @@ public class Main {
 
         KhuzdulLexer lexer = new KhuzdulLexer(input);
         CommonTokenStream tokens = new CommonTokenStream(lexer);
-        tokens.fill();
+        try {
+            tokens.fill();
+        } catch (BaseLexer.ErroLexico erro) {
+            System.err.println(erro.getMessage());
+            return;
+        }
         for (Token token : tokens.getTokens()) {
-            System.out.printf("%-18s %s%n", lexer.getVocabulary().getSymbolicName(token.getType()), token.getText());
+            System.out.printf("%d:%d %-18s %s%n", token.getLine(), token.getCharPositionInLine(), lexer.getVocabulary().getSymbolicName(token.getType()), token.getText());
         }
         KhuzdulParser parser = new KhuzdulParser(tokens);
         KhuzdulParser.ProgramaContext programa = parser.programa();

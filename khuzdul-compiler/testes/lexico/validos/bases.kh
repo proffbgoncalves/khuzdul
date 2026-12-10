@@ -1,0 +1,7 @@
+// Inteiros em hexadecimal e binário
+garakh {}
+mahignin {}
+igiggin {
+    gimon n = 0xFE-0b10
+}
+// Esperado e observado na linha 5: 5:4 BYTE_TYPE gimon | 5:10 ID n | 5:12 ASSIGN = | 5:14 INT_LITERAL 0xFE | 5:18 MINUS - | 5:19 INT_LITERAL 0b10

@@ -1,0 +1,7 @@
+// Dígito fora da base binária
+garakh {}
+mahignin {}
+igiggin {
+    gimon n = 0b102
+}
+// Esperado e observado: Erro léxico em 5:14 - numeral inválido: 0b102

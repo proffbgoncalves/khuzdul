@@ -1,0 +1,7 @@
+// Zeros iniciais
+garakh {}
+mahignin {}
+igiggin {
+    gimon n = 007
+}
+// Esperado e observado: Erro léxico em 5:14 - numeral inválido: 007

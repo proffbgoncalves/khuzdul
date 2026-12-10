@@ -3,3 +3,4 @@ mahignin {}
 igiggin {
     nî 0 < 1 == baktul {} // Uma comparação não pode ser seguida de outra.
 }
+// Diagnóstico observado: line 4:13 mismatched input '==' expecting {'du', '{'}

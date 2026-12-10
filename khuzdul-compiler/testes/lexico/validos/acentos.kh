@@ -1,0 +1,7 @@
+// Palavra reservada e identificador em forma decomposta
+garakh {}
+mahignin {}
+igiggin {
+    abkât ação = baktul
+}
+// Esperado e observado na linha 5: 5:4 BOOL_TYPE abkât | 5:11 ID ação | 5:18 ASSIGN = | 5:20 TRUE baktul

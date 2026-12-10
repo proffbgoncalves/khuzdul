@@ -3,3 +3,4 @@ mahignin {}
 igiggin {
     ibjib 1 { ninral {} } // Falta um caso bujbu antes de ninral.
 }
+// Diagnóstico observado: line 4:14 mismatched input 'ninral' expecting 'bujbu'

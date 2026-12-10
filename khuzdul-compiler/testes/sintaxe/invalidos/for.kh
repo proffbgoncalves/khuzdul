@@ -3,3 +3,4 @@ mahignin {}
 igiggin {
     tur (; baktul) {} // Falta o segundo ponto e vírgula do tur.
 }
+// Diagnóstico observado: line 4:17 missing ';' at ')'
