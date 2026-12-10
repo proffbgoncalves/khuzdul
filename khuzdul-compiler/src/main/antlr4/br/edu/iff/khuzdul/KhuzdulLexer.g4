@@ -1,4 +1,5 @@
 lexer grammar KhuzdulLexer;
+options { superClass=BaseLexer; }
 
 // Palavras reservadas
 HARDWARE : 'garakh';

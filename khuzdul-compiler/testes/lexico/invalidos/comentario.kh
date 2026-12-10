@@ -1,0 +1,7 @@
+// Comentário sem fechamento
+garakh {}
+mahignin {}
+igiggin {
+    /* sem fim
+}
+// Esperado e observado: Erro léxico em 5:4 - comentário de bloco sem fechamento

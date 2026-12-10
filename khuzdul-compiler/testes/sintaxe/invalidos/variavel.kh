@@ -3,3 +3,4 @@ mahignin {}
 igiggin {
     gimon valor; // A variável local precisa de um valor inicial.
 }
+// Diagnóstico observado: line 4:15 mismatched input ';' expecting {'<', ID}

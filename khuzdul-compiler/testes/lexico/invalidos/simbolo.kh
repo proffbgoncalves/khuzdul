@@ -1,0 +1,7 @@
+// Caractere desconhecido
+garakh {}
+mahignin {}
+igiggin {
+    gimon n = @
+}
+// Esperado e observado: Erro léxico em 5:14 - caractere inesperado: @

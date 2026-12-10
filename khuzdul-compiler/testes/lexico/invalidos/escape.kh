@@ -1,0 +1,7 @@
+// Escape desconhecido
+garakh {}
+mahignin {}
+igiggin {
+    imhil ikdis "Ola\q"
+}
+// Esperado e observado: Erro léxico em 5:16 - string inválida ou sem fechamento
