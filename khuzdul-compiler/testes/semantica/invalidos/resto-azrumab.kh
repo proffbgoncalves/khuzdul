@@ -1,0 +1,7 @@
+// O operador % aceita somente inteiros.
+garakh {}
+mahignin {}
+igiggin {
+    azrumab valor = 5.0 % 2.0
+}
+// Esperado e observado: Erro semântico em 5:24 - Operador % incompatível com REAL e REAL

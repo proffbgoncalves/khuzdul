@@ -1,0 +1,12 @@
+// Os dois comandos se referem ao tur que contém a seleção.
+garakh {}
+mahignin {}
+igiggin {
+    tur (;;) {
+        ibjib 1 {
+            bujbu 1 { idrib }
+            ninral { idrinat }
+        }
+    }
+}
+// Esperado e observado: sem erros semânticos

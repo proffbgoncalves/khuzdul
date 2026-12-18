@@ -1,0 +1,16 @@
+// Literais decimais e exponenciais, média, conversão explícita e vetor de azrumab.
+garakh {}
+amhul azrumab media(azrumab primeiro, azrumab segundo) {
+    innik (primeiro + segundo) / 2.0
+}
+mahignin {
+    mahignin_aglâb 9600
+}
+igiggin {
+    [azrumab; 3] leituras = [21.5, 2.5e1, 1e3]
+    azrumab temperatura = media(leituras[0], leituras[1])
+    khaishu inteiro = khaishu(temperatura)
+    azrumab volta = azrumab(inteiro) + 0.5
+    imhil ikdis_zadkh volta
+}
+// Esperado e observado: sem erros semânticos

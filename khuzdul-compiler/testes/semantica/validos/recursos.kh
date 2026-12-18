@@ -1,0 +1,16 @@
+// Cada operação usa um recurso compatível e um pino que existe no Mega.
+garakh {
+    yamar led = zirak(13) : bazir
+    jindîn botao = zirak(2)
+    jindîn_khaishu sensor = zirak_khaishu(0)
+    yamar_shâlakbashd motor = zirak(44) : 0
+}
+mahignin {}
+igiggin {
+    gimon<16> leitura = imkib_khaishu sensor
+    azdâr nivel = imkib_azdâr botao
+    imhil ikdis_azdâr nivel du led
+    imhil ikdis_shâlakbashd motor 128
+    imhil itdin adrân(1, 2)
+}
+// Esperado e observado: sem erros semânticos

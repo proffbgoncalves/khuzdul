@@ -1,0 +1,8 @@
+// O mesmo nome foi declarado duas vezes no mesmo bloco.
+garakh {}
+mahignin {}
+igiggin {
+    gimon valor = 1
+    gimon valor = 2
+}
+// Esperado e observado: Erro semântico em 6:10 - Declaração duplicada no mesmo escopo: valor

@@ -1,0 +1,8 @@
+// O retorno lógico não corresponde a gimon.
+garakh {}
+amhul gimon obter() {
+    innik baktul
+}
+mahignin {}
+igiggin {}
+// Esperado e observado: Erro semântico em 4:10 - Tipos incompatíveis: esperado gimon<8>, recebido LOGICO

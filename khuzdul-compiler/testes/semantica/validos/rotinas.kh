@@ -1,0 +1,21 @@
+// Funções chamam outras funções, o procedimento recebe um recurso e a chamada com imhil descarta o valor.
+garakh {
+    yamar led = zirak(13) : bazir
+}
+amhul gimon dobro(gimon valor) {
+    innik soma(valor, valor)
+}
+amhul gimon soma(gimon a, gimon b) {
+    innik a + b
+}
+amhul asrâj acender(yamar saida) {
+    imhil ikdis_azdâr zudrâ du saida
+    innik
+}
+mahignin {}
+igiggin {
+    gimon resultado = dobro(3)
+    imhil soma(1, 2)
+    imhil acender(led)
+}
+// Esperado e observado: sem erros semânticos
