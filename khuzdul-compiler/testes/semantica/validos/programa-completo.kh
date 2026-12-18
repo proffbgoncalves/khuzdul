@@ -1,0 +1,36 @@
+// Exemplo da seção 25 do enunciado.
+garakh {
+    yamar led = zirak(13) : bazir
+}
+therdul gimon limite = 3
+amhul gimon somar(gimon primeiro, gimon segundo) {
+    innik primeiro + segundo
+}
+amhul asrâj mostrar(gimon valor) {
+    imhil ikdis_zadkh valor
+}
+mahignin {
+    mahignin_aglâb 9600
+}
+igiggin {
+    [gimon; 3] valores = [1, 2, 3]
+    tur (gimon indice = 0; indice < limite; indice = indice + 1) {
+        nî indice == 1 {
+            idrinat
+        }
+        imhil mostrar(valores[indice])
+    }
+    gimon valor = somar(1, 1)
+    ibjib valor {
+        bujbu 2 { imhil ikdis_azdâr zudrâ du led }
+        ninral { imhil ikdis_azdâr bazir du led }
+    }
+    imihhil { valor = valor - 1 } ina valor > 0
+    ina baktul {
+        imhil mostrar(valor)
+        idrib
+    }
+    iggin 2 { imhil ikdis_zadkh "Ola" }
+    imhil itdin adrân(1, 1)
+}
+// Esperado e observado: sem erros semânticos

@@ -1,0 +1,7 @@
+// O inicializador é lógico, mas o destino é inteiro.
+garakh {}
+mahignin {}
+igiggin {
+    gimon valor = baktul
+}
+// Esperado e observado: Erro semântico em 5:18 - Tipos incompatíveis: esperado gimon<8>, recebido LOGICO

@@ -1,0 +1,9 @@
+// Com led declarado como saída, o valor lógico não é um nível digital.
+garakh {
+    yamar led = zirak(13) : bazir
+}
+mahignin {}
+igiggin {
+    imhil ikdis_azdâr baktul du led
+}
+// Esperado e observado: Erro semântico em 7:22 - Tipos incompatíveis: esperado NIVEL, recebido LOGICO

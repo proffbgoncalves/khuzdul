@@ -1,0 +1,7 @@
+// O vetor exige três elementos, mas recebeu dois.
+garakh {}
+mahignin {}
+igiggin {
+    [gimon; 3] valores = [1, 2]
+}
+// Esperado e observado: Erro semântico em 5:26 - O vetor exige 3 elementos, recebeu 2
