@@ -1,0 +1,7 @@
+// O pino 22 do Mega não tem PWM.
+garakh {
+    yamar_shâlakbashd motor = zirak(22) : 0
+}
+mahignin {}
+igiggin {}
+// Esperado e observado: Erro semântico em 3:36 - O pino 22 não tem PWM no Mega

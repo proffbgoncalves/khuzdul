@@ -1,0 +1,8 @@
+// Uma constante não pode receber novo valor.
+garakh {}
+mahignin {}
+igiggin {
+    therdul gimon limite = 3
+    limite = 4
+}
+// Esperado e observado: Erro semântico em 6:4 - Destino não permite escrita: limite

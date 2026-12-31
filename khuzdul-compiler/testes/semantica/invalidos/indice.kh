@@ -1,0 +1,8 @@
+// O índice constante 3 está fora do vetor de três elementos.
+garakh {}
+mahignin {}
+igiggin {
+    [gimon; 3] valores = [1, 2, 3]
+    gimon valor = valores[3]
+}
+// Esperado e observado: Erro semântico em 6:18 - Índice 3 fora do intervalo 0 a 2

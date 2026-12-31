@@ -1,0 +1,7 @@
+// azrumab não é convertido implicitamente em inteiro.
+garakh {}
+mahignin {}
+igiggin {
+    gimon valor = 1.5
+}
+// Esperado e observado: Erro semântico em 5:18 - Tipos incompatíveis: esperado gimon<8>, recebido REAL

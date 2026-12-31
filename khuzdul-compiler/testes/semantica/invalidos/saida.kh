@@ -1,0 +1,9 @@
+// Com botao declarado como entrada, a operação exige uma saída digital.
+garakh {
+    jindîn botao = zirak(2)
+}
+mahignin {}
+igiggin {
+    imhil ikdis_azdâr zudrâ du botao
+}
+// Esperado e observado: Erro semântico em 7:31 - Operação ikdis_azdâr exige recurso [SAIDA_DIGITAL], recebeu ENTRADA_DIGITAL

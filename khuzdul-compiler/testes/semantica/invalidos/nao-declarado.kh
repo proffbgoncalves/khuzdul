@@ -1,0 +1,7 @@
+// O nome contador não foi declarado em nenhum escopo visível.
+garakh {}
+mahignin {}
+igiggin {
+    contador = 1
+}
+// Esperado e observado: Erro semântico em 5:4 - Não foi declarado: contador

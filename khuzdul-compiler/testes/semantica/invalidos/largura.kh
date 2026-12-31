@@ -1,0 +1,7 @@
+// 7 é um numeral válido na sintaxe, mas não é uma largura permitida.
+garakh {}
+mahignin {}
+igiggin {
+    gimon<7> valor = 1
+}
+// Esperado e observado: Erro semântico em 5:4 - Tipo inválido: largura 7 não permitida; use 8, 16 ou 32

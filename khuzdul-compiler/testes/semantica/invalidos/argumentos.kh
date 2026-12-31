@@ -1,0 +1,10 @@
+// Falta o segundo argumento de somar.
+garakh {}
+amhul gimon somar(gimon primeiro, gimon segundo) {
+    innik primeiro + segundo
+}
+mahignin {}
+igiggin {
+    gimon valor = somar(1)
+}
+// Esperado e observado: Erro semântico em 8:18 - Chamada de somar espera 2 argumento(s), recebeu 1

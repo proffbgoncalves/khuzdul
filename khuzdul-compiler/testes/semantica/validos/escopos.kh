@@ -1,0 +1,13 @@
+// O mesmo nome pode ser declarado em blocos diferentes; o i do tur só existe dentro do laço.
+garakh {}
+mahignin {}
+igiggin {
+    gimon valor = 1
+    nî valor == 1 {
+        khaishu valor = -5
+        valor = valor + 1
+    }
+    tur (gimon i = 0; i < 3; i = i + 1) {}
+    tur (gimon i = 0; i < 2; i = i + 1) {}
+}
+// Esperado e observado: sem erros semânticos

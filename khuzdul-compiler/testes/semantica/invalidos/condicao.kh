@@ -1,0 +1,7 @@
+// A condição é inteira; Khuzdul exige um valor lógico.
+garakh {}
+mahignin {}
+igiggin {
+    nî 1 {}
+}
+// Esperado e observado: Erro semântico em 5:7 - Condição deve ser LOGICO, recebeu NUMERAL

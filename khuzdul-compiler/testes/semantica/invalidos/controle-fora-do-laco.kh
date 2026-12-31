@@ -1,0 +1,9 @@
+// O laço já terminou. Nem igiggin nem ibjib dão um alvo para idrib ou idrinat.
+garakh {}
+mahignin {}
+igiggin {
+    iggin 2 {}
+    idrib
+    ibjib 1 { bujbu 1 { idrinat } }
+}
+// Esperado e observado: Erro semântico em 6:4 - idrib fora de um laço | Erro semântico em 7:24 - idrinat fora de um laço

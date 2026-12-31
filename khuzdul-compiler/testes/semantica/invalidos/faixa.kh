@@ -1,0 +1,7 @@
+// 256 não cabe no tipo gimon, de 8 bits sem sinal.
+garakh {}
+mahignin {}
+igiggin {
+    gimon valor = 256
+}
+// Esperado e observado: Erro semântico em 5:18 - 256 não cabe em gimon<8> (0 a 255)
