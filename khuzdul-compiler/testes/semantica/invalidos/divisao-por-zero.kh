@@ -1,0 +1,8 @@
+// O divisor é zero no próprio código, então o erro aparece na compilação.
+garakh {}
+mahignin {}
+igiggin {
+    gimon inteiro = 4 % 0
+    azrumab real = 4.0 / -0.0
+}
+// Esperado e observado: Erro semântico em 5:22 - Divisão por zero | Erro semântico em 6:23 - Divisão por zero

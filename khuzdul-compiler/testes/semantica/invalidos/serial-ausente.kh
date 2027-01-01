@@ -1,0 +1,7 @@
+// A impressão usa a serial, que não foi inicializada.
+garakh {}
+mahignin {}
+igiggin {
+    imhil ikdis_zadkh "Ola"
+}
+// Esperado e observado: Erro semântico em 5:10 - ikdis_zadkh exige mahignin_aglâb no início de mahignin

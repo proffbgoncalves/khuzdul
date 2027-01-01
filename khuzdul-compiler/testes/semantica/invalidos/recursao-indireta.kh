@@ -1,0 +1,7 @@
+// ida chama volta, que chama ida de novo.
+garakh {}
+amhul asrâj ida() { imhil volta() }
+amhul asrâj volta() { imhil ida() }
+mahignin {}
+igiggin {}
+// Esperado e observado: Erro semântico em 3:12 - Recursão proibida: ida | Erro semântico em 4:12 - Recursão proibida: volta

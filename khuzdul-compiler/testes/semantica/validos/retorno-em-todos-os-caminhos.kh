@@ -1,0 +1,23 @@
+// nî com ninral, ibjib com ninral e um laço sem fim: nenhuma função termina sem valor.
+garakh {
+    jindîn botao = zirak(2)
+}
+amhul gimon escolher(abkât ligado) {
+    nî ligado { innik 1 } ninral { innik 2 }
+}
+amhul gimon traduzir(gimon codigo) {
+    ibjib codigo {
+        bujbu 1 { innik 10 }
+        ninral { innik 20 }
+    }
+}
+amhul gimon aguardar(jindîn entrada) {
+    ina baktul {
+        nî imkib_azdâr entrada == zudrâ { innik 1 }
+    }
+}
+mahignin {}
+igiggin {
+    gimon soma = escolher(baktul) + traduzir(1) + aguardar(botao)
+}
+// Esperado e observado: sem erros semânticos

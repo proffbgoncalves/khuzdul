@@ -1,0 +1,10 @@
+// A rotina é chamada antes de o instante global receber valor.
+garakh {}
+adrân<imkib_adrân> inicio
+amhul asrâj preparar() {}
+mahignin {
+    imhil preparar()
+    inicio = imkib_adrân
+}
+igiggin {}
+// Esperado e observado: Erro semântico em 6:10 - Chamada de preparar antes de inicializar inicio

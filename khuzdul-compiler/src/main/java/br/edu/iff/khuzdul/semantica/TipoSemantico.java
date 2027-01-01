@@ -4,11 +4,24 @@ import java.math.BigInteger;
 
 public interface TipoSemantico {
     enum Basico implements TipoSemantico {
-        LOGICO, REAL, NIVEL, DURACAO, INSTANTE, TEXTO, BYTE_OPCIONAL, VAZIO, NUMERAL, ERRO
+        LOGICO,
+        REAL,
+        NIVEL,
+        DURACAO,
+        INSTANTE,
+        TEXTO,
+        BYTE_OPCIONAL,
+        VAZIO,
+        NUMERAL,
+        ERRO
     }
 
     enum Recurso implements TipoSemantico {
-        ENTRADA_DIGITAL, ENTRADA_PULLUP, ENTRADA_ANALOGICA, SAIDA_DIGITAL, SAIDA_PWM
+        ENTRADA_DIGITAL,
+        ENTRADA_PULLUP,
+        ENTRADA_ANALOGICA,
+        SAIDA_DIGITAL,
+        SAIDA_PWM
     }
 
     record Inteiro(boolean comSinal, int largura) implements TipoSemantico {
@@ -66,10 +79,11 @@ public interface TipoSemantico {
 
     static int largura(String texto) {
         BigInteger largura = numeral(texto.substring(1, texto.length() - 1));
-        if (largura == null || largura.bitLength() > 6
+        if (largura == null
+                || largura.bitLength() > 6
                 || (largura.intValue() != 8 && largura.intValue() != 16 && largura.intValue() != 32)) {
-            throw new IllegalArgumentException("largura " + texto.substring(1, texto.length() - 1)
-                    + " não permitida; use 8, 16 ou 32");
+            throw new IllegalArgumentException(
+                    "largura " + texto.substring(1, texto.length() - 1) + " não permitida; use 8, 16 ou 32");
         }
         return largura.intValue();
     }

@@ -1,11 +1,12 @@
 package br.edu.iff.khuzdul.ast;
 
+import static br.edu.iff.khuzdul.KhuzdulParser.*;
+
 import br.edu.iff.khuzdul.KhuzdulParserBaseVisitor;
 import java.util.ArrayList;
 import java.util.List;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.antlr.v4.runtime.Token;
-import static br.edu.iff.khuzdul.KhuzdulParser.*;
 import org.antlr.v4.runtime.tree.TerminalNode;
 
 public class ASTBuilder extends KhuzdulParserBaseVisitor<No> {
@@ -259,7 +260,8 @@ public class ASTBuilder extends KhuzdulParserBaseVisitor<No> {
         }
         if (ctx.getStart().getType() == LPAREN) return visit(ctx.expressao());
         if (ctx.LBRACK() != null) return visit(ctx.listaExpressoes());
-        if (ctx.FLOAT() != null || ctx.tipoInteiro() != null) return grupo("Conversão " + ctx.getChild(0).getText(), ctx);
+        if (ctx.FLOAT() != null || ctx.tipoInteiro() != null)
+            return grupo("Conversão " + ctx.getChild(0).getText(), ctx);
         return grupo(ctx.getStart().getText(), ctx);
     }
 

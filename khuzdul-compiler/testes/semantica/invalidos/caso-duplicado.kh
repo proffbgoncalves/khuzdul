@@ -1,0 +1,11 @@
+// O mesmo valor aparece em dois casos.
+garakh {}
+mahignin {}
+igiggin {
+    gimon valor = 1
+    ibjib valor {
+        bujbu 1 {}
+        bujbu 0x1 {}
+    }
+}
+// Esperado e observado: Erro semântico em 8:14 - Caso duplicado: 0x1
