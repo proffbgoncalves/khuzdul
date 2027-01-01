@@ -10,13 +10,25 @@ public abstract class BaseLexer extends Lexer {
     }
 
     public static class ErroLexico extends RuntimeException {
-        ErroLexico(int linha, int coluna, String mensagem) {
+        private final Interval intervalo;
+
+        ErroLexico(int linha, int coluna, String mensagem, Interval intervalo) {
             super("Erro léxico em " + linha + ":" + coluna + " - " + mensagem);
+            this.intervalo = intervalo;
+        }
+
+        public Interval intervalo() {
+            return intervalo;
         }
     }
 
     private ErroLexico erro(String mensagem) {
-        return new ErroLexico(_tokenStartLine, _tokenStartCharPositionInLine, mensagem);
+        return erro(mensagem, Math.max(_tokenStartCharIndex, _input.index() - 1));
+    }
+
+    private ErroLexico erro(String mensagem, int fim) {
+        return new ErroLexico(
+                _tokenStartLine, _tokenStartCharPositionInLine, mensagem, Interval.of(_tokenStartCharIndex, fim));
     }
 
     @Override
@@ -35,7 +47,6 @@ public abstract class BaseLexer extends Lexer {
             String original = getText();
             String nome = Normalizer.normalize(original, Normalizer.Form.NFC);
             if (!nome.equals(original)) {
-                // A forma NFC também pode ser uma palavra reservada.
                 Token normalizado = new KhuzdulLexer(CharStreams.fromString(nome)).nextToken();
                 setText(nome);
                 setType(normalizado.getType());
@@ -44,9 +55,8 @@ public abstract class BaseLexer extends Lexer {
         if (getType() == KhuzdulLexer.INT_LITERAL || getType() == KhuzdulLexer.FLOAT_LITERAL) {
             if (continuaNumeral(_input.LA(1))) throw erroNumerico();
         }
-        // Um comentário fechado já teria sido consumido pela regra BLOCK_COMMENT.
         if (getType() == KhuzdulLexer.SLASH && _input.LA(1) == '*') {
-            throw erro("comentário de bloco sem fechamento");
+            throw erro("comentário de bloco sem fechamento", _input.index());
         }
         return super.emit();
     }
@@ -58,13 +68,16 @@ public abstract class BaseLexer extends Lexer {
             int proximo = _input.LA(offset);
             if ((atual == 'e' || atual == 'E') && (proximo == '+' || proximo == '-')) offset++;
         }
-        String candidato = _input.getText(Interval.of(_tokenStartCharIndex, _input.index() + offset - 2));
-        return erro("numeral inválido: " + candidato);
+        int fim = _input.index() + offset - 2;
+        String candidato = _input.getText(Interval.of(_tokenStartCharIndex, fim));
+        return erro("numeral inválido: " + candidato, fim);
     }
 
     private boolean continuaNumeral(int c) {
         int categoria = Character.getType(c);
-        return Character.isLetterOrDigit(c) || c == '_' || c == '.'
+        return Character.isLetterOrDigit(c)
+                || c == '_'
+                || c == '.'
                 || categoria == Character.NON_SPACING_MARK
                 || categoria == Character.COMBINING_SPACING_MARK
                 || categoria == Character.ENCLOSING_MARK;

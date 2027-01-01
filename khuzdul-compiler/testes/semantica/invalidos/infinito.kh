@@ -1,0 +1,7 @@
+// O literal passa do maior valor de um azrumab de 32 bits.
+garakh {}
+mahignin {}
+igiggin {
+    azrumab valor = 1e39
+}
+// Esperado e observado: Erro semântico em 5:20 - 1e39 não cabe em azrumab

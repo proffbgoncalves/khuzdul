@@ -1,0 +1,7 @@
+// A serial só pode ser inicializada no começo de mahignin.
+garakh {}
+mahignin {}
+igiggin {
+    mahignin_aglâb 9600
+}
+// Esperado e observado: Erro semântico em 5:4 - mahignin_aglâb deve ser o primeiro comando de mahignin

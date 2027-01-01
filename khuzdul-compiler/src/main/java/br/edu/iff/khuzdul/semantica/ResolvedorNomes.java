@@ -48,18 +48,19 @@ public final class ResolvedorNomes {
         private void declaracao(No declaracao, Escopo escopo) {
             List<No> f = declaracao.filhos();
             if (f.size() > 2) visitar(f.get(2), escopo);
-            Simbolo.Categoria categoria = declaracao.nome().equals("Constante")
-                    ? Simbolo.Categoria.CONSTANTE : Simbolo.Categoria.VARIAVEL;
+            Simbolo.Categoria categoria =
+                    declaracao.nome().equals("Constante") ? Simbolo.Categoria.CONSTANTE : Simbolo.Categoria.VARIAVEL;
             declarar(declaracao, f.get(1), categoria, tipo(f.get(0)), List.of(), escopo);
         }
 
         private void assinatura(No rotina) {
             List<No> f = rotina.filhos();
             List<TipoSemantico> parametros = new ArrayList<>();
-            for (No parametro : f.subList(2, f.size() - 1)) parametros.add(tipo(parametro.filhos().get(0)));
+            for (No parametro : f.subList(2, f.size() - 1))
+                parametros.add(tipo(parametro.filhos().get(0)));
             TipoSemantico retorno = tipo(f.get(0));
-            Simbolo.Categoria categoria = retorno == TipoSemantico.Basico.VAZIO
-                    ? Simbolo.Categoria.PROCEDIMENTO : Simbolo.Categoria.FUNCAO;
+            Simbolo.Categoria categoria =
+                    retorno == TipoSemantico.Basico.VAZIO ? Simbolo.Categoria.PROCEDIMENTO : Simbolo.Categoria.FUNCAO;
             declarar(rotina, f.get(1), categoria, retorno, parametros, global);
         }
 
@@ -70,8 +71,13 @@ public final class ResolvedorNomes {
             List<No> parametros = f.subList(2, f.size() - 1);
             for (int i = 0; i < parametros.size(); i++) {
                 No parametro = parametros.get(i);
-                declarar(parametro, parametro.filhos().get(1), Simbolo.Categoria.PARAMETRO,
-                        simbolo.parametros().get(i), List.of(), local);
+                declarar(
+                        parametro,
+                        parametro.filhos().get(1),
+                        Simbolo.Categoria.PARAMETRO,
+                        simbolo.parametros().get(i),
+                        List.of(),
+                        local);
             }
             for (No comando : f.get(f.size() - 1).filhos()) visitar(comando, local);
         }
@@ -101,8 +107,13 @@ public final class ResolvedorNomes {
                     int resto = 1;
                     if (f.get(1).nome().startsWith("Nome ")) {
                         Escopo presenca = new Escopo(escopo);
-                        declarar(f.get(1), f.get(1), Simbolo.Categoria.VARIAVEL,
-                                new TipoSemantico.Inteiro(false, 8), List.of(), presenca);
+                        declarar(
+                                f.get(1),
+                                f.get(1),
+                                Simbolo.Categoria.VARIAVEL,
+                                new TipoSemantico.Inteiro(false, 8),
+                                List.of(),
+                                presenca);
                         visitar(f.get(2), presenca);
                         resto = 3;
                     }
@@ -118,8 +129,13 @@ public final class ResolvedorNomes {
             }
         }
 
-        private void declarar(No declaracao, No nome, Simbolo.Categoria categoria, TipoSemantico tipo,
-                              List<TipoSemantico> parametros, Escopo escopo) {
+        private void declarar(
+                No declaracao,
+                No nome,
+                Simbolo.Categoria categoria,
+                TipoSemantico tipo,
+                List<TipoSemantico> parametros,
+                Escopo escopo) {
             Simbolo simbolo = new Simbolo(texto(nome), categoria, tipo, parametros, declaracao);
             if (escopo.declarar(simbolo)) {
                 tabela.add(simbolo);

@@ -6,8 +6,12 @@ import br.edu.iff.khuzdul.semantica.ResolvedorNomes;
 import br.edu.iff.khuzdul.semantica.ResultadoNomes;
 import br.edu.iff.khuzdul.semantica.ResultadoTipos;
 import br.edu.iff.khuzdul.semantica.Simbolo;
+import br.edu.iff.khuzdul.semantica.VerificadorInicializacao;
 import br.edu.iff.khuzdul.semantica.VerificadorLacos;
+import br.edu.iff.khuzdul.semantica.VerificadorRecursao;
 import br.edu.iff.khuzdul.semantica.VerificadorRecursos;
+import br.edu.iff.khuzdul.semantica.VerificadorRetorno;
+import br.edu.iff.khuzdul.semantica.VerificadorSerial;
 import br.edu.iff.khuzdul.semantica.VerificadorTipos;
 import java.io.IOException;
 import java.nio.file.Path;
@@ -40,7 +44,12 @@ public class Main {
             return;
         }
         for (Token token : tokens.getTokens()) {
-            System.out.printf("%d:%d %-18s %s%n", token.getLine(), token.getCharPositionInLine(), lexer.getVocabulary().getSymbolicName(token.getType()), token.getText());
+            System.out.printf(
+                    "%d:%d %-18s %s%n",
+                    token.getLine(),
+                    token.getCharPositionInLine(),
+                    lexer.getVocabulary().getSymbolicName(token.getType()),
+                    token.getText());
         }
         KhuzdulParser parser = new KhuzdulParser(tokens);
         KhuzdulParser.ProgramaContext programa = parser.programa();
@@ -64,7 +73,11 @@ public class Main {
             for (ResultadoTipos.Problema problema : tipos.problemas()) {
                 erros.add(erro(problema.no(), problema.mensagem()));
             }
+            erros.addAll(new VerificadorRecursao().verificar(arvore, nomes));
+            erros.addAll(new VerificadorInicializacao().verificar(arvore, nomes));
         }
+        erros.addAll(new VerificadorRetorno().verificar(arvore));
+        erros.addAll(new VerificadorSerial().verificar(arvore));
         erros.addAll(new VerificadorLacos().verificar(arvore));
         erros.addAll(new VerificadorRecursos().verificar(arvore));
         return erros;
@@ -78,8 +91,13 @@ public class Main {
         }
         System.out.println("Tabela de símbolos");
         for (Simbolo simbolo : new ResolvedorNomes().analisar(arvore).tabela()) {
-            System.out.printf("%d:%d %-16s %-12s %s%s%n", simbolo.declaracao().linha(), simbolo.declaracao().coluna(),
-                    simbolo.nome(), simbolo.categoria(), simbolo.tipo(),
+            System.out.printf(
+                    "%d:%d %-16s %-12s %s%s%n",
+                    simbolo.declaracao().linha(),
+                    simbolo.declaracao().coluna(),
+                    simbolo.nome(),
+                    simbolo.categoria(),
+                    simbolo.tipo(),
                     simbolo.chamavel() ? " " + simbolo.parametros() : "");
         }
     }
@@ -92,8 +110,13 @@ public class Main {
         boolean encontrados;
 
         @Override
-        public void syntaxError(Recognizer<?, ?> origem, Object simbolo, int linha,
-                int coluna, String mensagem, RecognitionException erro) {
+        public void syntaxError(
+                Recognizer<?, ?> origem,
+                Object simbolo,
+                int linha,
+                int coluna,
+                String mensagem,
+                RecognitionException erro) {
             encontrados = true;
         }
     }

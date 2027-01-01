@@ -131,8 +131,7 @@ listaExpressoes
 // Inspirado na separação de instruções do Swift (antlr/grammars-v4, swift/swift5).
 fimInstrucao
     : SEMI
-    | {_input.LA(1) == RBRACE}?
-    | {_input.LT(-1).getLine() < _input.LT(1).getLine()}?
+    | {_input.LA(1) == RBRACE || _input.LT(-1).getLine() < _input.LT(1).getLine()}?
     ;
 
 // Expressões

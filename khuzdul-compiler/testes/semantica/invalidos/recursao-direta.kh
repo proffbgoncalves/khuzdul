@@ -1,0 +1,9 @@
+// Uma função não pode chamar a si mesma.
+garakh {}
+amhul gimon fatorial(gimon n) {
+    nî n == 0 { innik 1 }
+    innik n * fatorial(n - 1)
+}
+mahignin {}
+igiggin {}
+// Esperado e observado: Erro semântico em 3:12 - Recursão proibida: fatorial

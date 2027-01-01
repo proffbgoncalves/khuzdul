@@ -1,0 +1,14 @@
+// O instante recebe valor nos dois caminhos do nî e só depois a rotina é chamada.
+garakh {}
+adrân<imkib_adrân> inicio
+therdul abkât ligado = baktul
+amhul asrâj preparar() {}
+mahignin {
+    mahignin_aglâb 9600
+    nî ligado { inicio = imkib_adrân } ninral { inicio = imkib_adrân }
+    imhil preparar()
+}
+igiggin {
+    adrân<imkib_adrân> copia = inicio
+}
+// Esperado e observado: sem erros semânticos

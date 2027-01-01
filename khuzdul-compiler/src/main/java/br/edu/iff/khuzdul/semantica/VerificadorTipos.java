@@ -66,13 +66,20 @@ public final class VerificadorTipos {
                     case "Lista" -> new TipoSemantico.Vetor(this.tipoDe(f.get(0)), f.size());
                     case "imkib" -> TipoSemantico.Basico.BYTE_OPCIONAL;
                     case "imkib_adrân" -> TipoSemantico.Basico.INSTANTE;
-                    case "imkib_azdâr" -> this.leitura(expressao, TipoSemantico.Basico.NIVEL,
-                            TipoSemantico.Recurso.ENTRADA_DIGITAL, TipoSemantico.Recurso.ENTRADA_PULLUP);
-                    case "imkib_khaishu" -> this.leitura(expressao, new TipoSemantico.Inteiro(false, 16),
-                            TipoSemantico.Recurso.ENTRADA_ANALOGICA);
+                    case "imkib_azdâr" ->
+                        this.leitura(
+                                expressao,
+                                TipoSemantico.Basico.NIVEL,
+                                TipoSemantico.Recurso.ENTRADA_DIGITAL,
+                                TipoSemantico.Recurso.ENTRADA_PULLUP);
+                    case "imkib_khaishu" ->
+                        this.leitura(
+                                expressao,
+                                new TipoSemantico.Inteiro(false, 16),
+                                TipoSemantico.Recurso.ENTRADA_ANALOGICA);
                     case "adrân" -> this.duracao(expressao);
                     case "ra_lakham", "fa_lakham", "fa_lu_ra_lakham", "lu_lakham", "ubnus_lakham", "uhgur_lakham" ->
-                            this.bits(expressao);
+                        this.bits(expressao);
                     case "lu" -> this.unaria(expressao);
                     case "-" -> f.size() == 1 ? this.unaria(expressao) : this.binaria(expressao);
                     case "+", "*", "/", "%", "==", "!=", "<", "<=", ">", ">=", "ra", "fa" -> this.binaria(expressao);
@@ -101,7 +108,9 @@ public final class VerificadorTipos {
                 return TipoSemantico.Basico.NUMERAL;
             }
             try {
-                Float.parseFloat(texto);
+                if (Float.isInfinite(Float.parseFloat(texto))) {
+                    return this.erro(literal, texto + " não cabe em azrumab");
+                }
                 return TipoSemantico.Basico.REAL;
             } catch (NumberFormatException e) {
                 return this.erro(literal, "Categoria de literal desconhecida: " + texto);
@@ -184,6 +193,12 @@ public final class VerificadorTipos {
                 return TipoSemantico.Basico.ERRO;
             }
 
+            if (List.of("/", "%").contains(operador)
+                    && comum != null
+                    && this.zero(binaria.filhos().get(1))) {
+                return this.erro(binaria, "Divisão por zero");
+            }
+
             if (List.of("+", "-", "*", "/").contains(operador) && comum != null) {
                 return comum;
             }
@@ -207,6 +222,23 @@ public final class VerificadorTipos {
             }
 
             return this.erro(binaria, "Operador " + operador + " incompatível com " + esquerda + " e " + direita);
+        }
+
+        private boolean zero(No expressao) {
+            if (expressao.nome().equals("-") && expressao.filhos().size() == 1) {
+                return this.zero(expressao.filhos().get(0));
+            }
+
+            BigInteger inteiro = TipoSemantico.numeral(expressao.nome());
+
+            if (inteiro != null) {
+                return inteiro.signum() == 0;
+            }
+
+            return this.tipos.get(expressao) == TipoSemantico.Basico.REAL
+                    && expressao.filhos().isEmpty()
+                    && !expressao.nome().startsWith("Nome ")
+                    && Float.parseFloat(expressao.nome()) == 0;
         }
 
         private boolean basicoComparavel(TipoSemantico tipo) {
@@ -244,7 +276,8 @@ public final class VerificadorTipos {
 
             TipoSemantico.Inteiro tipo;
             try {
-                tipo = new TipoSemantico.Inteiro(false, TipoSemantico.largura(f.get(0).nome()));
+                tipo = new TipoSemantico.Inteiro(
+                        false, TipoSemantico.largura(f.get(0).nome()));
             } catch (IllegalArgumentException e) {
                 return this.erro(f.get(0), "Tipo inválido: " + e.getMessage());
             }
@@ -264,11 +297,14 @@ public final class VerificadorTipos {
         }
 
         private TipoSemantico leitura(No leitura, TipoSemantico resultado, TipoSemantico.Recurso... aceitos) {
-            return this.recurso(leitura.filhos().get(0), leitura.nome(), aceitos) ? resultado : TipoSemantico.Basico.ERRO;
+            return this.recurso(leitura.filhos().get(0), leitura.nome(), aceitos)
+                    ? resultado
+                    : TipoSemantico.Basico.ERRO;
         }
 
         private TipoSemantico duracao(No duracao) {
-            BigInteger divisor = TipoSemantico.numeral(duracao.filhos().get(1).nome().substring("Inteiro ".length()));
+            BigInteger divisor =
+                    TipoSemantico.numeral(duracao.filhos().get(1).nome().substring("Inteiro ".length()));
 
             if (divisor.signum() == 0) {
                 return this.erro(duracao, "A duração adrân não pode ter divisor zero");
@@ -351,8 +387,10 @@ public final class VerificadorTipos {
         }
 
         private Simbolo simbolo(No no) {
-            return this.nomes.simboloDe(no).orElseThrow(
-                    () -> new IllegalStateException("Ocorrência sem vínculo: use a mesma AST da resolução de nomes"));
+            return this.nomes
+                    .simboloDe(no)
+                    .orElseThrow(() ->
+                            new IllegalStateException("Ocorrência sem vínculo: use a mesma AST da resolução de nomes"));
         }
 
         private void verificarRecurso(No recurso) {
@@ -366,7 +404,8 @@ public final class VerificadorTipos {
             if (f.size() > 4 && !saida) {
                 this.erro(f.get(4), "A entrada " + simbolo.nome() + " não recebe valor inicial");
             } else if (f.size() > 4) {
-                TipoSemantico esperado = simbolo.tipo() == TipoSemantico.Recurso.SAIDA_PWM ? BYTE : TipoSemantico.Basico.NIVEL;
+                TipoSemantico esperado =
+                        simbolo.tipo() == TipoSemantico.Recurso.SAIDA_PWM ? BYTE : TipoSemantico.Basico.NIVEL;
                 this.compativel(esperado, f.get(4));
             } else if (saida) {
                 this.erro(f.get(1), "A saída " + simbolo.nome() + " precisa de valor inicial");
@@ -397,7 +436,8 @@ public final class VerificadorTipos {
             if (f.size() > 2) {
                 this.compativel(simbolo.tipo(), f.get(2));
             } else if (simbolo.tipo() != TipoSemantico.Basico.INSTANTE) {
-                this.erro(f.get(1), "Somente adrân<imkib_adrân> global pode ficar sem inicializador: " + simbolo.nome());
+                this.erro(
+                        f.get(1), "Somente adrân<imkib_adrân> global pode ficar sem inicializador: " + simbolo.nome());
             }
         }
 
@@ -485,7 +525,8 @@ public final class VerificadorTipos {
                 case "ikdis", "ikdis_zadkh" -> {
                     TipoSemantico tipo = this.tipoDe(f.get(0));
 
-                    if (tipo instanceof TipoSemantico.Vetor || tipo instanceof TipoSemantico.Recurso
+                    if (tipo instanceof TipoSemantico.Vetor
+                            || tipo instanceof TipoSemantico.Recurso
                             || tipo == TipoSemantico.Basico.BYTE_OPCIONAL) {
                         this.erro(f.get(0), "Valor não imprimível: " + tipo);
                     }
@@ -532,7 +573,8 @@ public final class VerificadorTipos {
 
                 No valor = filho.filhos().get(0);
 
-                String chave = this.valorLiteral(valor).map(BigInteger::toString).orElse(valor.nome());
+                String chave =
+                        this.valorLiteral(valor).map(BigInteger::toString).orElse(valor.nome());
 
                 if (!vistos.add(chave)) {
                     this.erro(valor, "Caso duplicado: " + valor.nome());
@@ -557,7 +599,8 @@ public final class VerificadorTipos {
 
             TipoSemantico esperado = this.tipoDe(alvo);
 
-            Simbolo simbolo = this.simbolo(alvo.nome().equals("Índice") ? alvo.filhos().get(0) : alvo);
+            Simbolo simbolo =
+                    this.simbolo(alvo.nome().equals("Índice") ? alvo.filhos().get(0) : alvo);
 
             if (!simbolo.gravavel()) {
                 this.erro(atribuicao, "Destino não permite escrita: " + simbolo.nome());
@@ -574,7 +617,10 @@ public final class VerificadorTipos {
                 boolean valido = valor.filhos().size() == vetor.tamanho();
 
                 if (!valido) {
-                    this.erro(valor, "O vetor exige " + vetor.tamanho() + " elementos, recebeu " + valor.filhos().size());
+                    this.erro(
+                            valor,
+                            "O vetor exige " + vetor.tamanho() + " elementos, recebeu "
+                                    + valor.filhos().size());
                 }
 
                 for (No elemento : valor.filhos()) {
@@ -614,15 +660,18 @@ public final class VerificadorTipos {
         private TipoSemantico chamada(No chamada, boolean exigeValor) {
             Simbolo assinatura = this.simbolo(chamada);
 
-            List<No> argumentos = chamada.filhos().size() > 1 ? chamada.filhos().get(1).filhos() : List.of();
+            List<No> argumentos =
+                    chamada.filhos().size() > 1 ? chamada.filhos().get(1).filhos() : List.of();
 
             List<TipoSemantico> esperados = assinatura.parametros();
 
             boolean invalida = argumentos.size() != esperados.size();
 
             if (invalida) {
-                this.erro(chamada, "Chamada de " + assinatura.nome() + " espera " + esperados.size()
-                        + " argumento(s), recebeu " + argumentos.size());
+                this.erro(
+                        chamada,
+                        "Chamada de " + assinatura.nome() + " espera " + esperados.size() + " argumento(s), recebeu "
+                                + argumentos.size());
             }
 
             for (int i = 0; i < argumentos.size(); i++) {
@@ -651,7 +700,10 @@ public final class VerificadorTipos {
             }
 
             if (valor == null) {
-                this.erro(retorno, "A função " + rotina.get().nome() + " deve retornar " + rotina.get().tipo());
+                this.erro(
+                        retorno,
+                        "A função " + rotina.get().nome() + " deve retornar "
+                                + rotina.get().tipo());
                 return;
             }
 

@@ -16,8 +16,8 @@ public class VerificadorLacos {
             case "Enquanto", "Para", "Faça enquanto", "Repetição contada" -> dentroDeLaco = true;
             case "idrib", "idrinat" -> {
                 if (!dentroDeLaco) {
-                    erros.add("Erro semântico em " + no.linha() + ":" + no.coluna()
-                            + " - " + no.nome() + " fora de um laço");
+                    erros.add("Erro semântico em " + no.linha() + ":" + no.coluna() + " - " + no.nome()
+                            + " fora de um laço");
                 }
             }
         }

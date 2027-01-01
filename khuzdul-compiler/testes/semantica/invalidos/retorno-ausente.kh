@@ -1,0 +1,8 @@
+// Se a condição for falsa, a função termina sem valor.
+garakh {}
+amhul gimon sinal(abkât ligado) {
+    nî ligado { innik 1 }
+}
+mahignin {}
+igiggin {}
+// Esperado e observado: Erro semântico em 3:12 - A função sinal deve retornar um valor em todos os caminhos

@@ -1,0 +1,9 @@
+// O instante global só recebe valor quando a condição é verdadeira.
+garakh {}
+adrân<imkib_adrân> inicio
+therdul abkât ligado = baktul
+mahignin {
+    nî ligado { inicio = imkib_adrân }
+}
+igiggin {}
+// Esperado e observado: Erro semântico em 3:19 - inicio não foi inicializado em mahignin
